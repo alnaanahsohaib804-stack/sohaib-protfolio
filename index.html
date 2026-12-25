@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملف الإنجاز الإلكتروني — صهيب زياد النعانعه</title>
+<style>
+  :root {
+    --dark: #16302b;
+    --dark-2: #21453e;
+    --gold: #c69c47;
+    --gold-dark: #8f6b24;
+    --cream: #f4f6f3;
+    --card: #ffffff;
+    --text: #1f2926;
+    --muted: #586661;
+    --border: #d9e2dc;
+    --accent-soft: #e8f0ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+  }
+  header {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 60%, #2f5c52 100%);
+    color: #fff;
+    padding: 3.1rem 1.5rem 2.6rem;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(22, 48, 43, 0.16);
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.8rem;
+  }
+  nav a {
+    color: #edf3ef;
+    text-decoration: none;
+    font-size: 0.96rem;
+    padding: 0.42rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    transition: all 0.2s ease;
+  }
+  nav a:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+  header h1 { font-size: 2.4rem; margin-bottom: 0.35rem; }
+  .gold-line { width: 110px; height: 4px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0.65rem auto 0.95rem; border-radius: 2px; }
+  header p.subtitle { color: #f1d48a; font-size: 1.15rem; font-weight: 600; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 2.2rem 1.2rem; }
+  section { margin-bottom: 2.8rem; }
+  h2.section-title {
+    font-size: 1.55rem;
+    color: var(--dark);
+    border-right: 6px solid var(--gold);
+    background: linear-gradient(90deg, var(--accent-soft), transparent);
+    padding: 0.45rem 0.95rem;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 1.25rem;
+  }
+  h3.sub-group {
+    font-size: 1.18rem;
+    color: var(--dark-2);
+    margin: 1.4rem 0 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  h3.sub-group::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .profile-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.9rem;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 2rem;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(22, 48, 43, 0.06);
+  }
+  .profile-photo-wrap { text-align: center; }
+  .profile-photo {
+    width: 195px;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 3px solid var(--gold);
+    background: var(--accent-soft);
+    display: block;
+    margin: 0 auto 0.55rem;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .info-item {
+    background: var(--cream);
+    padding: 0.9rem 1.05rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .info-item strong { display: block; color: var(--gold-dark); font-size: 0.88rem; margin-bottom: 0.15rem; }
+  .info-item span { font-size: 1.06rem; font-weight: 700; color: var(--dark); }
+
+  .meta-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+  .meta-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--dark-2);
+    border-radius: 14px;
+    padding: 1.2rem 1.35rem;
+    box-shadow: 0 4px 14px rgba(22, 48, 43, 0.04);
+  }
+  .meta-box h3 { color: var(--dark); font-size: 1.1rem; margin-bottom: 0.65rem; }
+  .meta-box ul { padding-right: 1.25rem; color: var(--muted); }
+  .meta-box li { margin-bottom: 0.35rem; }
+
+  details.acc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  details.acc summary {
+    cursor: pointer;
+    padding: 0.95rem 1.25rem;
+    font-weight: 700;
+    font-size: 1.08rem;
+    color: var(--dark);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--accent-soft);
+  }
+  details.acc summary::after { content: "▾"; font-size: 1rem; color: var(--gold-dark); }
+  details.acc[open] summary::after { content: "▴"; }
+  details.acc .acc-body { padding: 1rem 1.4rem 1.2rem; border-top: 1px solid var(--border); }
+  details.acc ul { padding-right: 1.3rem; }
+
+  .essay-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2.1rem;
+    box-shadow: 0 8px 24px rgba(22, 48, 43, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .essay-card::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--dark), var(--gold), var(--dark-2));
+  }
+  .essay-card p { margin-bottom: 1rem; text-align: justify; font-size: 1.06rem; }
+
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .link-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.05rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 3px 10px rgba(22, 48, 43, 0.03);
+  }
+  .link-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 20px rgba(22, 48, 43, 0.08);
+  }
+  .badge-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--dark-2);
+    background: var(--accent-soft);
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+    align-self: flex-start;
+  }
+  .link-card h3 { font-size: 1.03rem; color: var(--dark); margin-bottom: 0.35rem; }
+  .link-card p.desc { font-size: 0.89rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .btn {
+    display: inline-block;
+    background: var(--dark);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.44rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    align-self: flex-start;
+    transition: background 0.2s ease;
+  }
+  .btn:hover { background: var(--gold-dark); color: #fff; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .gallery-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(22, 48, 43, 0.05);
+    display: flex;
+    flex-direction: column;
+  }
+  .gallery-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: var(--accent-soft);
+    display: block;
+  }
+  .gallery-card .caption {
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .gallery-card .caption a {
+    color: var(--gold-dark);
+    text-decoration: none;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+  .gallery-card .caption a:hover { text-decoration: underline; }
+
+  footer {
+    background: var(--dark);
+    color: #e2ebe6;
+    text-align: center;
+    padding: 1.6rem;
+    margin-top: 2.5rem;
+    font-size: 0.95rem;
+    border-top: 4px solid var(--gold);
+  }
+  @media (max-width: 760px) {
+    .profile-card { grid-template-columns: 1fr; text-align: center; }
+    .badge-tag { align-self: center; }
+    .link-card .btn { align-self: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#profile">البيانات والمهارات</a>
+    <a href="#closing">البيان الختامي</a>
+    <a href="#sem1">مهام الفصل الأول</a>
+    <a href="#sem2">مهام الفصل الثاني</a>
+    <a href="#ethics">الشهادات والأخلاقيات</a>
+    <a href="#gallery">صور المعلم</a>
+  </nav>
+  <h1>ملف الإنجاز الإلكتروني</h1>
+  <div class="gold-line"></div>
+  <p class="subtitle">الدبلوم المهني في التعليم — أكاديمية الملكة رانيا لتدريب المعلمين</p>
+</header>
+
+<div class="container">
+
+  <!-- الصفحة الأولى: المعلومات الأساسية، التخصص، المهارات، الشهادات -->
+  <section id="profile">
+    <h2 class="section-title">المعلومات الأساسية والنبذة التعريفية</h2>
+    <div class="profile-card">
+      <div class="info-grid">
+        <div class="info-item"><strong>اسم المعلم الطالب</strong><span>صهيب زياد النعانعه</span></div>
+        <div class="info-item"><strong>التخصص والدرجة</strong><span>لغة إنجليزية — طالب دبلوم مهني</span></div>
+        <div class="info-item"><strong>الرقم الأكاديمي</strong><span>204776</span></div>
+        <div class="info-item"><strong>مدرّس المعلمين</strong><span>د. سماهر</span></div>
+      </div>
+      <div class="profile-photo-wrap">
+        <img class="profile-photo" src="https://drive.google.com/thumbnail?id=1CIx85rYG3j27cKl7Dg1-C7ybILOjcOqf&sz=w600" onerror="this.onerror=null;this.src='https://placehold.co/390x450/16302b/f1d48a?text=Sohaib+Al-Naaneh';" alt="الصورة الشخصية للأستاذ صهيب النعانعه" referrerpolicy="no-referrer">
+        <small style="color:var(--muted);">أستاذ صهيب النعانعه — معلم لغة إنجليزية</small>
+      </div>
+    </div>
+
+    <div class="meta-cards">
+      <div class="meta-box">
+        <h3>المهارات التدريسية</h3>
+        <ul>
+          <li>تخطيط الدروس وفق النتاجات والتمايز لمراعاة الفروق الفردية.</li>
+          <li>توظيف التكنولوجيا والذكاء الاصطناعي في تدريس قواعد ومهارات اللغة الإنجليزية.</li>
+          <li>إدارة الصف التفاعلي، التعلم النشط، والتقويم التكويني والختامي.</li>
+          <li>تحليل نتائج الطلبة وبناء جداول المواصفات وتقديم تغذية راجعة بنّاءة.</li>
+        </ul>
+      </div>
+      <div class="meta-box">
+        <h3>الشهادات والدورات التدريبية</h3>
+        <ul>
+          <li>شهادة دورة ستيم في التعلم (STEM)</li>
+          <li>شهادة دورة المرشدين في تقديم الرعاية</li>
+          <li>شهادة دورة التقدم في الذكاء الاصطناعي</li>
+          <li>شهادة تقدير وتكريم مهني في البيئة المدرسية</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- الصفحة الثانية: البيان الختامي -->
+  <section id="closing">
+    <h2 class="section-title">البيان الختامي — رحلة التطور المهني</h2>
+    <div class="essay-card">
+      <p>يمثّل هذا الملف توثيقاً لمسيرتي في برنامج الدبلوم المهني في التعليم بوصفه معلماً للغة الإنجليزية يسعى إلى بناء بيئة صفية تفاعلية تعزّز الفهم الحقيقي والاندماج اللغوي لدى الطلبة. خلال الخبرتين المدرسيتين الأولى والثانية، انتقلتُ من الاعتماد على الشرح التقليدي إلى تصميم مواقف تعليمية قائمة على الاستقصاء والتمايز وتوظيف الأدوات الرقمية والذكاء الاصطناعي (مثل درس Negative Inversion).</p>
+      <p>كما حرصتُ على ربط التخطيط المنهجي بتحليل المحتوى، وبناء جداول المواصفات، وقراءة نتائج الطلبة لتوجيه الخطوة العلاجية أو الإثرائية، إلى جانب تعزيز الشراكة مع الكادر المدرسي والمجتمع المحلي والالتزام بالممارسة التأملية والبحث الاستقصائي.</p>
+    </div>
+  </section>
+
+  <!-- مهام الفصل الأول -->
+  <section id="sem1">
+    <h2 class="section-title">مهام وأدلة الخبرة المدرسية الأولى (الفصل الأول)</h2>
+
+    <h3 class="sub-group">المقالات والتحليل والنشاطات التعليمية</h3>
+    <div class="links-grid">
+      <div class="link-card"><span class="badge-tag">مقال نقدي</span><h3>المقال النقدي — الفصل الأول</h3><p class="desc">قراءة نقدية للممارسات التربوية والمنهجية.</p><a class="btn" href="https://docs.google.com/document/d/1FqMRS8S0_VjAaLEH-fYzcpSpDCQvhYQv/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">مقال تأملي</span><h3>المقال التأملي — الفصل الأول</h3><p class="desc">تأمل في النمو المهني وتجربة التدريس.</p><a class="btn" href="https://docs.google.com/document/d/19x9mLddtDPZiPGpU62z-zQ-Z-TfWq1gt/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">تحليل محتوى</span><h3>تحليل محتوى — الفصل الأول</h3><p class="desc">تحليل بنية المحتوى ومواءمته مع النتاجات.</p><a class="btn" href="https://docs.google.com/document/d/16yPrKblJM3eUrdNBRavUI8qn6hE50Q-N/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">نشاط تعليمي 1</span><h3>خطة درس — الفصل الأول</h3><p class="desc">تخطيط درس متكامل للغة الإنجليزية.</p><a class="btn" href="https://docs.google.com/document/d/19-qIpl-ZghO8vtYFwODeWpelFSkm3HP8/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">نشاط تعليمي 2</span><h3>تصميم موقف تعليمي — الفصل الأول</h3><p class="desc">نشاط تفاعلي لتنمية مهارات الطلبة.</p><a class="btn" href="https://docs.google.com/document/d/1jrdjzVJ_koCQRqfnnxRSApqtS_8XuXot/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">نشاط تعليمي 3</span><h3>ممارسات تعليمية — الفصل الأول</h3><p class="desc">توظيف استراتيجيات تدريس متنوعة.</p><a class="btn" href="https://docs.google.com/document/d/1dANGIOPdN90GWg84TvdF_y9KJ5KoiqkQ/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+    </div>
+
+    <h3 class="sub-group">دراسة الحالة، التغذية الراجعة، والتدريس المصغر (الفصل الأول)</h3>
+    <div class="links-grid">
+      <div class="link-card"><span class="badge-tag">دراسة حالة 1</span><h3>دراسة حالة — الفصل الأول</h3><p class="desc">تحليل احتياجات المتعلمين وخطط الدعم.</p><a class="btn" href="https://docs.google.com/document/d/1isB5nY9Kc64Wk73lGMdQa9uxpyba4-w2/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">دراسة حالة 2</span><h3>نظرة عامة للاستقصاء — الفصل الأول</h3><p class="desc">متابعة حالة استقصائية وتطبيقاتها.</p><a class="btn" href="https://docs.google.com/document/d/1oEWo0Czhj02_aEbc7vdLliI38-m2yUnP/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">تغذية راجعة 1</span><h3>توظيف التقويم (Negative Inversion) — الفصل الأول</h3><p class="desc">مؤشرات تقويم وتغذية راجعة للطلبة.</p><a class="btn" href="https://docs.google.com/document/d/1IjsfQD9URfGRKvAFlpEQGmE1_hy3PNMG/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">تغذية راجعة 2</span><h3>دمج أصحاب العلاقة — الفصل الأول</h3><p class="desc">تواصل وتغذية راجعة مع المجتمع المدرسي.</p><a class="btn" href="https://docs.google.com/document/d/1yDuTAB7SQHCVDRhWL5kNXUilS9CgZOga/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">تدريس مصغر</span><h3>تقرير التدريس المصغر — الفصل الأول</h3><p class="desc">توثيق وتقويم حصة التدريس المصغر.</p><a class="btn" href="https://docs.google.com/document/d/153y_UNNBG8ANv0uZ7Yf5sfMIDqwUeHSw/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">ملاحظة رسمية</span><h3>الملاحظة الرسمية — الفصل الأول</h3><p class="desc">تقرير الملاحظة الصفية للخبرة الأولى.</p><a class="btn" href="https://docs.google.com/document/d/1M7NuvL-DHr3jssHix0BbwR25GyG6qxRe/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+    </div>
+
+    <details class="acc" style="margin-top:1rem;">
+      <summary>عرض بقية مهام وأدلة الفصل الأول (10 ملفات إضافية)</summary>
+      <div class="acc-body">
+        <div class="links-grid">
+          <div class="link-card"><h3>شواهد توظيف المعرفة بالمبحث</h3><a class="btn" href="https://drive.google.com/file/d/1ybRpOuAwh6hlQ4j4JDPlYIAGEuZsmYL3/view?usp=drive_link" target="_blank" rel="noopener">فتح الملف</a></div>
+          <div class="link-card"><h3>شواهد اللغة والأنشطة الصفية</h3><a class="btn" href="https://drive.google.com/file/d/17B_4aSosyKsRvanLweTcja8h66UsaRZ_/view?usp=drive_link" target="_blank" rel="noopener">فتح الملف</a></div>
+          <div class="link-card"><h3>شواهد الثقافة والمواطنة</h3><a class="btn" href="https://drive.google.com/file/d/1NYSsArFQtBb8eNYPrx1za_HeRy1_KaLD/view?usp=drive_link" target="_blank" rel="noopener">فتح الملف</a></div>
+          <div class="link-card"><h3>شواهد البيئة التعليمية والتكنولوجيا</h3><a class="btn" href="https://drive.google.com/file/d/1jl0_UuvnHb2NSkFfdq4SlD6m_69uyOtu/view?usp=drive_link" target="_blank" rel="noopener">فتح الملف</a></div>
+          <div class="link-card"><h3>السؤال الاستقصائي — الفصل الأول</h3><a class="btn" href="https://docs.google.com/document/d/18X_yXEW9qibs815L2mn-gNg5Y4G9eX8o/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>نموذج التأمل — الفصل الأول</h3><a class="btn" href="https://docs.google.com/document/d/19x9mLddtDPZiPGpU62z-zQ-Z-TfWq1gt/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>استخدام التكنولوجيا في التعليم</h3><a class="btn" href="https://docs.google.com/document/d/1-IfiPE8RXjLpxjsYgqn768C1EDPS9m7z/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>توظيف تطبيق ذكاء اصطناعي</h3><a class="btn" href="https://docs.google.com/document/d/1LpPpNnKa-erMeK3DE3Pgbesi4aWkWwbH/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>جدول مواصفات — الفصل الأول</h3><a class="btn" href="https://docs.google.com/document/d/1pr1gGW6EVcMPiVXAmjONyY9CMcZSo2mG/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>تحليل نتائج الطلبة — الفصل الأول</h3><a class="btn" href="https://docs.google.com/document/d/10c46rLaEiFos39zYTTGyThgtF65juXS4/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- مهام الفصل الثاني -->
+  <section id="sem2">
+    <h2 class="section-title">مهام وأدلة الخبرة المدرسية الثانية (الفصل الثاني)</h2>
+
+    <h3 class="sub-group">الجلسات الإرشادية، أدوات التطوير، الصديق الناقد، والتدريس المصغر</h3>
+    <div class="links-grid">
+      <div class="link-card"><span class="badge-tag">جلسة إرشادية 1</span><h3>نموذج الجلسة الإرشادية الأولى</h3><p class="desc">توثيق الجلسة الإرشادية للخبرة الأولى.</p><a class="btn" href="https://docs.google.com/document/d/1ZyyNvkaAVG2892xdF1Zg5u_pkIOg4JL5/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح النموذج</a></div>
+      <div class="link-card"><span class="badge-tag">جلسة إرشادية 2</span><h3>نموذج الجلسة الإرشادية الثانية</h3><p class="desc">ملخص الجلسة الإرشادية للخبرة الثانية.</p><a class="btn" href="https://docs.google.com/document/d/1ND-k-kTknNPzHAJpCRwywkg62HKJBMme/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح النموذج</a></div>
+      <div class="link-card"><span class="badge-tag">أداة تطوير 1</span><h3>أداة التطور المهني — الخبرة الأولى</h3><p class="desc">تقييم ذاتي وأدلة الخبرة الأولى.</p><a class="btn" href="https://docs.google.com/document/d/1bx0d_izGvka7eiQdSwfX_L_aix6ixt9q/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الأداة</a></div>
+      <div class="link-card"><span class="badge-tag">أداة تطوير 2</span><h3>أداة التطور المهني — الخبرة الثانية</h3><p class="desc">ملف الشواهد وأداة التطوير الثانية.</p><a class="btn" href="https://docs.google.com/document/d/1EkmbIhEWIf2i6a_K-vmlY6G7GKz_qCy3/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الأداة</a></div>
+      <div class="link-card"><span class="badge-tag">صديق ناقد</span><h3>نموذج الصديق الناقد — الفصل الثاني</h3><p class="desc">تغذية راجعة زملائية للخبرة الثانية.</p><a class="btn" href="https://docs.google.com/document/d/1RJsiiVqrQTMAMH-5t_MmT7B-5Itdm6ZP/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح النموذج</a></div>
+      <div class="link-card"><span class="badge-tag">تدريس مصغر</span><h3>نموذج التدريس المصغر — الفصل الثاني</h3><p class="desc">تقرير التدريس المصغر للخبرة الثانية.</p><a class="btn" href="https://docs.google.com/document/d/1NK0OOjQ_K9tZpuTTsuwo3r7cHCc_Sk2-/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح النموذج</a></div>
+    </div>
+
+    <h3 class="sub-group">مهام الفصل الثاني والتغذية الراجعة</h3>
+    <div class="links-grid">
+      <div class="link-card"><span class="badge-tag">مهمة 1</span><h3>الإطار العام للكفايات / غايات المنهاج</h3><p class="desc">تحليل الغايات والمخرجات التعليمية.</p><a class="btn" href="https://docs.google.com/document/d/1Dr8X6drKwv8gS1pQPXagkZb799gDCXfa/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">مهمة 2</span><h3>خطة الدرس — الفصل الثاني</h3><p class="desc">تخطيط درس متمايز للخبرة الثانية.</p><a class="btn" href="https://docs.google.com/document/d/17SrIO8i7A0Gze_ZzOgxBD17QKF7C-zCh/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الخطة</a></div>
+      <div class="link-card"><span class="badge-tag">مهمة 3</span><h3>تحليل المحتوى — الفصل الثاني</h3><p class="desc">تحليل محتوى الوحدة الدراسية.</p><a class="btn" href="https://docs.google.com/document/d/1vk5dlvppncRrZmZd-Y-hOxYrfpF-7OJk/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">تغذية راجعة 1</span><h3>التغذية الراجعة — الفصل الثاني</h3><p class="desc">توثيق التغذية الراجعة للطلبة.</p><a class="btn" href="https://docs.google.com/document/d/13xe-pSNVPsL1nrtHq4vHyn6zxiQY78Y5/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">تغذية راجعة 2</span><h3>نموذج التغذية الراجعة — الفصل الثاني</h3><p class="desc">ملاحظات داعمة لتطوير الأداء.</p><a class="btn" href="https://docs.google.com/document/d/1EM0TYTSgJFkh3igFlWU_OpGFcOxnDL1y/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">تحليل نتائج</span><h3>تحليل نتائج الطلبة — الفصل الثاني</h3><p class="desc">جدول تحليل أداء الطلبة.</p><a class="btn" href="https://docs.google.com/spreadsheets/d/1CHgXPWJf1lAfV-ny9FJYGAMDoUYbGVTk/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الجدول</a></div>
+    </div>
+
+    <details class="acc" style="margin-top:1rem;">
+      <summary>عرض بقية مهام وأدلة الفصل الثاني (13 ملفاً إضافياً)</summary>
+      <div class="acc-body">
+        <div class="links-grid">
+          <div class="link-card"><h3>تقرير التدريس المصغر — الفصل الثاني</h3><a class="btn" href="https://docs.google.com/document/d/1GGq06flA01MWDR1aM7eSIhdPwelFmSpm/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>دراسة حالة — الفصل الثاني</h3><a class="btn" href="https://docs.google.com/document/d/1zZk0HnvMwaOuCCVytSf0jwoFZPztYP_Y/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>السؤال الاستقصائي — الفصل الثاني</h3><a class="btn" href="https://docs.google.com/document/d/100uAu-iFgxuJNRkQA0yY8Nqaxk1xVidg/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>تصميم موقف تعليمي — الفصل الثاني</h3><a class="btn" href="https://docs.google.com/document/d/12GtnGvXwtxuhCJkBPK1TQnqi1jqIEWNU/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>الملاحظة الرسمية — الفصل الثاني</h3><a class="btn" href="https://docs.google.com/document/d/1WHp3aA-nVOs-RLFqsLLJAvUJrsjssfr2/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>نموذج التأمل — الفصل الثاني</h3><a class="btn" href="https://docs.google.com/document/d/1qwARQKyx4YZ8T8picATV_mxLfJNunMjR/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>استخدام التكنولوجيا في التعليم</h3><a class="btn" href="https://docs.google.com/document/d/1OBaRSkyA8DcC9sDmt-BWdrP_xTV_sS4b/edit?usp=sharing&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>توظيف تطبيق ذكاء اصطناعي</h3><a class="btn" href="https://docs.google.com/document/d/14Yk9EIvgiCNvegUfGCMDL9Rs8PJ6_RRj/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>دمج أصحاب العلاقة</h3><a class="btn" href="https://docs.google.com/document/d/1u74TQsh77Im0gRMjWxPpGDQfktT4Z9q-/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>ممارسات تعليمية — الفصل الثاني</h3><a class="btn" href="https://docs.google.com/document/d/1WlE5wSB6UbKIUngWTOVOab_ZSHWc39T9/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>جدول مواصفات — الفصل الثاني</h3><a class="btn" href="https://docs.google.com/document/d/1OVcnRFyD6-jkVPAgp2-bAyJYg9jq5r_W/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>توظيف التقويم (Negative Inversion)</h3><a class="btn" href="https://docs.google.com/document/d/1BsWi7ZwiK-3bDozmbIGtlcIxgjsqYZza/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>نظرة عامة للاستقصاء — الفصل الثاني</h3><a class="btn" href="https://docs.google.com/document/d/1gn8opfSr_EtlHFDkoFj8AzBqTH-R7SNx/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- الشهادات والأخلاقيات المهنية والبحث الاستقصائي -->
+  <section id="ethics">
+    <h2 class="section-title">الشهادات، الأخلاقيات المهنية، والبحث الاستقصائي</h2>
+    <div class="links-grid">
+      <div class="link-card"><span class="badge-tag">شهادة 1</span><h3>دورة ستيم في التعلم (STEM)</h3><a class="btn" href="https://docs.google.com/document/d/1uEtMqgbhKiRQHpv8XPmiYoVGa2ZXnDEs/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">عرض الشهادة</a></div>
+      <div class="link-card"><span class="badge-tag">شهادة 2</span><h3>دورة المرشدين في تقديم الرعاية</h3><a class="btn" href="https://docs.google.com/document/d/1tgfGcuXPmq1oq5jOWNCaYfaqECHcAXL6/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">عرض الشهادة</a></div>
+      <div class="link-card"><span class="badge-tag">شهادة 3</span><h3>دورة التقدم في الذكاء الاصطناعي</h3><a class="btn" href="https://docs.google.com/document/d/1apDMCOOirdpihMRrz7IZlJJaPTC1QR82/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">عرض الشهادة</a></div>
+      <div class="link-card"><span class="badge-tag">تكريم</span><h3>التكريم والتقدير المهني</h3><a class="btn" href="https://docs.google.com/document/d/1i8cDCIk_l1jKw5dGqnrOv6O1nUx_zWVT/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+      <div class="link-card"><span class="badge-tag">بحث استقصائي</span><h3>أجزاء البحث الاستقصائي</h3><a class="btn" href="https://docs.google.com/document/d/1GCwy32z4Nb52T-IJNMKvyWtxNs2XHjWb/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح البحث</a></div>
+      <div class="link-card"><span class="badge-tag">بوستر</span><h3>ملخص العرض التقديمي (البوستر)</h3><a class="btn" href="https://docs.google.com/document/d/151anV4x9pAvYvcxjODAvjqGp9Ui8DQVJ/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح البوستر</a></div>
+      <div class="link-card"><span class="badge-tag">خطة مستقبلية</span><h3>خطة التطوير المهني المستقبلية</h3><a class="btn" href="https://docs.google.com/document/d/1l2ls3MCHBNHmnvmWYfAXE2-0Y6go6JHe/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الخطة</a></div>
+      <div class="link-card"><span class="badge-tag">تأمل ختامي</span><h3>التأمل الختامي للخبرة الثانية</h3><a class="btn" href="https://docs.google.com/document/d/1LgyZ-MMyhs-s65O4oCXLMz-yDXgz-8q6/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+    </div>
+
+    <details class="acc" style="margin-top:1rem;">
+      <summary>عرض بقية ملفات الأخلاقيات والمتابعة (9 ملفات إضافية)</summary>
+      <div class="acc-body">
+        <div class="links-grid">
+          <div class="link-card"><h3>مقالة — الأخلاقيات المهنية</h3><a class="btn" href="https://docs.google.com/document/d/1hoSWXJvYctxEgBe301mMYmJVM8gmWU45/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>المشاركة في الاحتفالات الوطنية</h3><a class="btn" href="https://drive.google.com/file/d/1DrhSJhHOLtWYvVINZKprfPu3Yhurn8Bm/view?usp=drive_link" target="_blank" rel="noopener">فتح الملف</a></div>
+          <div class="link-card"><h3>حصص باستخدام التكنولوجيا</h3><a class="btn" href="https://docs.google.com/document/d/1jFmVEDnIsZQ1MPwXmiBvHJ0qa0QlPnl7/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>المشاركة مع الكادر المدرسي</h3><a class="btn" href="https://docs.google.com/document/d/1GHAfdI8pTPFsrGkit3-Mo5LClqcEm-58/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>تقييم المعلم الموجّه</h3><a class="btn" href="https://docs.google.com/document/d/12_peEA0rgHugOR6dHk1TyQp06rJGK3ed/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>توثيق الأنشطة الصفية</h3><a class="btn" href="https://docs.google.com/document/d/1BnLbADGtGDcwd6dsXMff5yI6T21Hjv7H/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>تقرير الأداء المهني</h3><a class="btn" href="https://docs.google.com/document/d/1bx0d_izGvka7eiQdSwfX_L_aix6ixt9q/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+          <div class="link-card"><h3>سجل متابعة التقدم والنتائج</h3><a class="btn" href="https://docs.google.com/spreadsheets/d/1zOzgUXy_BzwOKS4dzuNMTSv10kF-DKHs/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الجدول</a></div>
+          <div class="link-card"><h3>ملف الإنجاز الداعم</h3><a class="btn" href="https://docs.google.com/document/d/1jWgPAY70vnnDSUDwWwrOzXn7DYyNo8-L/edit?usp=drive_link&ouid=117638703123114007994&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- معرض صور المعلم -->
+  <section id="gallery">
+    <h2 class="section-title">معرض صور المعلم والشواهد الميدانية</h2>
+    <div class="gallery-grid">
+      <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1CIx85rYG3j27cKl7Dg1-C7ybILOjcOqf&sz=w600" onerror="this.onerror=null;this.src='https://placehold.co/400x260/16302b/f1d48a?text=Photo+1';" alt="صورة المعلم 1" referrerpolicy="no-referrer"><div class="caption"><span>صورة ميدانية 1</span><a href="https://drive.google.com/file/d/1CIx85rYG3j27cKl7Dg1-C7ybILOjcOqf/view?usp=drive_link" target="_blank" rel="noopener">عرض</a></div></div>
+      <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1THuR6oby5PRsUT4_tQ9Ucqa7eY_FNvBE&sz=w600" onerror="this.onerror=null;this.src='https://placehold.co/400x260/16302b/f1d48a?text=Photo+2';" alt="صورة المعلم 2" referrerpolicy="no-referrer"><div class="caption"><span>صورة ميدانية 2</span><a href="https://drive.google.com/file/d/1THuR6oby5PRsUT4_tQ9Ucqa7eY_FNvBE/view?usp=drive_link" target="_blank" rel="noopener">عرض</a></div></div>
+      <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1oIQ_iqCPBKChDY7WObQdB2aSJtz36HFf&sz=w600" onerror="this.onerror=null;this.src='https://placehold.co/400x260/16302b/f1d48a?text=Photo+3';" alt="صورة المعلم 3" referrerpolicy="no-referrer"><div class="caption"><span>صورة ميدانية 3</span><a href="https://drive.google.com/file/d/1oIQ_iqCPBKChDY7WObQdB2aSJtz36HFf/view?usp=drive_link" target="_blank" rel="noopener">عرض</a></div></div>
+      <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1MADhIq4hUJMFc0Z_8svzKHoo1uu4p2Kb&sz=w600" onerror="this.onerror=null;this.src='https://placehold.co/400x260/16302b/f1d48a?text=Photo+4';" alt="صورة المعلم 4" referrerpolicy="no-referrer"><div class="caption"><span>صورة ميدانية 4</span><a href="https://drive.google.com/file/d/1MADhIq4hUJMFc0Z_8svzKHoo1uu4p2Kb/view?usp=drive_link" target="_blank" rel="noopener">عرض</a></div></div>
+      <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1_rrPr9w8co4CTdbl4X4EU4hnJrRlbGeP&sz=w600" onerror="this.onerror=null;this.src='https://placehold.co/400x260/16302b/f1d48a?text=Photo+5';" alt="صورة المعلم 5" referrerpolicy="no-referrer"><div class="caption"><span>صورة ميدانية 5</span><a href="https://drive.google.com/file/d/1_rrPr9w8co4CTdbl4X4EU4hnJrRlbGeP/view?usp=drive_link" target="_blank" rel="noopener">عرض</a></div></div>
+      <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1JqsP10ScDCsg1N7L3cWBHy_YpBnF3NJ5&sz=w600" onerror="this.onerror=null;this.src='https://placehold.co/400x260/16302b/f1d48a?text=Photo+6';" alt="صورة المعلم 6" referrerpolicy="no-referrer"><div class="caption"><span>صورة ميدانية 6</span><a href="https://drive.google.com/file/d/1JqsP10ScDCsg1N7L3cWBHy_YpBnF3NJ5/view?usp=drive_link" target="_blank" rel="noopener">عرض</a></div></div>
+      <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1cT2b6tm2n2ZAaazzJRxtJTfDiTtl144D&sz=w600" onerror="this.onerror=null;this.src='https://placehold.co/400x260/16302b/f1d48a?text=Photo+7';" alt="صورة المعلم 7" referrerpolicy="no-referrer"><div class="caption"><span>صورة ميدانية 7</span><a href="https://drive.google.com/file/d/1cT2b6tm2n2ZAaazzJRxtJTfDiTtl144D/view?usp=drive_link" target="_blank" rel="noopener">عرض</a></div></div>
+      <div class="gallery-card"><img src="https://drive.google.com/thumbnail?id=1aomQbKe483I0t5F7XQs4aRMEFGs_cXn8&sz=w600" onerror="this.onerror=null;this.src='https://placehold.co/400x260/16302b/f1d48a?text=Photo+8';" alt="صورة المعلم 8" referrerpolicy="no-referrer"><div class="caption"><span>صورة ميدانية 8</span><a href="https://drive.google.com/file/d/1aomQbKe483I0t5F7XQs4aRMEFGs_cXn8/view?usp=drive_link" target="_blank" rel="noopener">عرض</a></div></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  ملف الإنجاز الإلكتروني — صهيب زياد النعانعه (204776) | الدبلوم المهني في التعليم
+</footer>
+
+</body>
+</html>
